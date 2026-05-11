@@ -14,21 +14,26 @@ export function SiteCard({ site }: SiteCardProps) {
         hoverable
         className={styles.card}
         classNames={{ body: styles.cardPanel }}
+        styles={{ body: { height: '100%', padding: 0 } }}
         variant="borderless"
       >
         <div className={styles.cardBody}>
-          <SiteIcon
-            icon={site.icon}
-            title={site.title}
-            url={site.url}
-            className={styles.siteIcon}
-          />
-          <h3 className={styles.siteTitle}>{site.title}</h3>
-          <p className={styles.description}>
-            <span className={styles.descriptionText}>
-              {site.description || site.url}
-            </span>
-          </p>
+          <div className={styles.cardHeader}>
+            <SiteIcon
+              icon={site.icon}
+              title={site.title}
+              url={site.url}
+              className={styles.siteIcon}
+            />
+            <div className={styles.cardCopy}>
+              <h3 className={styles.siteTitle}>{site.title}</h3>
+              <p className={styles.description}>
+                <span className={styles.descriptionText}>
+                  {site.description || site.url}
+                </span>
+              </p>
+            </div>
+          </div>
           {site.tags && site.tags.length > 0 ? (
             <div className={styles.tags}>
               {site.tags.map((tag) => (
