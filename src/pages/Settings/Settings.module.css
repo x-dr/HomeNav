@@ -1,0 +1,371 @@
+.page {
+  padding: 36px 0 56px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.title {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+.description {
+  max-width: 620px;
+  margin: 8px 0 0;
+  color: var(--app-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.section {
+  padding: 24px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-card);
+  background: var(--app-surface);
+  box-shadow: var(--theme_shadow-soft);
+}
+
+.section + .section {
+  margin-top: 16px;
+}
+
+.sectionTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sectionText {
+  margin: 4px 0 0;
+  color: var(--app-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.preferences {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.preferences :global(.ant-select) {
+  width: 100%;
+}
+
+.fieldLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.siteList {
+  display: grid;
+  gap: 12px;
+}
+
+.categoryList {
+  display: grid;
+  gap: 10px;
+}
+
+.categoryItem,
+.siteItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--app-surface) 88%, var(--app-bg));
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.siteItem {
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+}
+
+.categoryItem:hover,
+.siteItem:hover {
+  border-color: color-mix(in srgb, var(--app-primary) 36%, var(--app-border));
+  box-shadow: var(--theme_shadow-soft);
+}
+
+.dragging {
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--app-card-hover-shadow);
+  transform: scale(1.01);
+}
+
+.dragHandle {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-button);
+  place-items: center;
+  color: var(--app-muted);
+  background: var(--app-surface);
+  cursor: grab;
+}
+
+.dragHandle:hover {
+  color: var(--app-link);
+  border-color: var(--app-primary);
+  box-shadow: var(--theme_shadow-blue);
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.categoryMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.categoryIcon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-button);
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+  font-size: 13px;
+  font-weight: 700;
+  place-items: center;
+}
+
+.siteIcon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-button);
+  object-fit: cover;
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+  font-size: 12px;
+  font-weight: 700;
+  place-items: center;
+}
+
+.siteTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.siteName {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.siteUrl {
+  margin: 4px 0 0;
+  color: var(--app-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--app-primary) 20%, var(--app-border));
+  border-radius: var(--radius-button);
+  color: var(--app-link);
+  background: var(--app-primary-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.itemActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.itemActions :global(.ant-btn) {
+  box-shadow: none;
+}
+
+.siteGroups {
+  display: grid;
+  gap: 18px;
+}
+
+.siteGroup {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.groupTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.groupTitle {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.emptyInline {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--app-border);
+  border-radius: var(--radius-card);
+  color: var(--app-muted);
+  background: color-mix(in srgb, var(--app-surface) 70%, var(--app-bg));
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.importTools {
+  display: grid;
+  gap: 12px;
+}
+
+.importTools :global(.ant-input) {
+  font-family:
+    'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.importActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.importActions :global(.ant-btn) {
+  box-shadow: none;
+}
+
+.importActions :global(.ant-btn-primary) {
+  box-shadow: var(--theme_shadow-blue);
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.modalText {
+  margin: 0 0 12px;
+  color: var(--app-muted);
+  line-height: 1.55;
+}
+
+.fullSelect {
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding-top: 28px;
+  }
+
+  .header,
+  .sectionTop {
+    flex-direction: column;
+  }
+
+  .header {
+    align-items: stretch;
+  }
+
+  .preferences,
+  .modalGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 18px;
+  }
+
+  .categoryItem,
+  .siteItem {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .siteIcon {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .siteTitle {
+    grid-column: 2;
+  }
+
+  .siteTitle {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .itemActions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .itemActions,
+  .importActions {
+    width: 100%;
+  }
+
+  .importActions :global(.ant-btn) {
+    flex: 1 1 auto;
+  }
+}

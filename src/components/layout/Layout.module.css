@@ -1,0 +1,92 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--app-border);
+  background: color-mix(in srgb, var(--app-surface) 92%, transparent);
+  box-shadow: 0 1px 0 rgba(15, 48, 106, 0.03);
+  backdrop-filter: blur(16px);
+}
+
+.headerInner {
+  width: min(1120px, calc(100% - 32px));
+  min-height: 64px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions :global(.ant-btn) {
+  color: var(--app-muted);
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  box-shadow: none;
+}
+
+.actions :global(.ant-btn:hover) {
+  color: var(--app-link);
+  border-color: var(--app-primary);
+  box-shadow: var(--theme_shadow-blue);
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+}
+
+.container {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.footer {
+  border-top: 1px solid var(--app-border);
+  color: var(--app-muted);
+  background: var(--app-surface);
+}
+
+.footerInner {
+  width: min(1120px, calc(100% - 32px));
+  min-height: 64px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .headerInner,
+  .container,
+  .footerInner {
+    width: min(100% - 24px, 1120px);
+  }
+
+  .headerInner {
+    min-height: 58px;
+  }
+
+  .footerInner {
+    min-height: 72px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+  }
+}
